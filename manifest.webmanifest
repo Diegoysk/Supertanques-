@@ -1,0 +1,10 @@
+{
+  "name": "VerifiQ – SuperTanques",
+  "short_name": "SuperTanques",
+  "description": "Tecnología IoT para un uso eficiente del agua",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020B1B",
+  "theme_color": "#020B1B",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
