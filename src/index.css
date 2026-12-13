@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fondo: #020B1B;
+  --color-panel: #061B36;
+  --color-azul: #008CFF;
+  --color-cian: #00D9FF;
+  --color-ok: #00E64D;
+  --color-warn: #FFD000;
+  --color-crit: #FF3333;
+  --color-sec: #AFC7E8;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0; color: #fff; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  background: radial-gradient(90% 45% at 50% -5%, #0a2a52 0%, transparent 70%), #020B1B;
+  background-attachment: fixed;
+}
+.panel {
+  background: linear-gradient(160deg, #0a2a52 0%, #061B36 55%, #041428 100%);
+  border: 1px solid rgba(0, 140, 255, .42); border-radius: 1.25rem;
+  box-shadow: 0 0 22px rgba(0, 140, 255, .16), inset 0 0 18px rgba(0, 217, 255, .05);
+}
+.escena {
+  background: radial-gradient(60% 30% at 4% 62%, rgba(31,122,63,.4), transparent),
+    radial-gradient(50% 28% at 98% 56%, rgba(42,143,74,.33), transparent),
+    radial-gradient(80% 36% at 50% 0%, rgba(37,99,235,.35), transparent),
+    linear-gradient(160deg, #0a2a52 0%, #061B36 55%, #041428 100%);
+}
+:focus-visible { outline: 2px solid #00D9FF; outline-offset: 2px; border-radius: 6px; }
+input, select { color-scheme: dark; }
+
+.agua { transition: transform 1.4s cubic-bezier(.4, 0, .2, 1); }
+.w1 { animation: w 4.5s linear infinite; } .w2 { animation: w 7s linear infinite reverse; } .w3 { animation: w 10s linear infinite; }
+@keyframes w { to { transform: translateX(-100px); } }
+.bb { animation: r linear infinite; }
+@keyframes r { 0% { transform: translateY(0); opacity: 0; } 8% { opacity: .9; } 88% { opacity: .6; } 100% { transform: translateY(calc(var(--h) * -1)); opacity: 0; } }
+.ray { animation: ry 6s ease-in-out infinite alternate; }
+@keyframes ry { from { opacity: .04; } to { opacity: .16; } }
+.sig { animation: sg 1.6s ease-in-out infinite; }
+@keyframes sg { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .w1, .w2, .w3, .bb, .ray, .sig { animation: none; }
+  .agua { transition: none; }
+}
