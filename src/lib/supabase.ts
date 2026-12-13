@@ -1,8 +1,20 @@
-import { createClient } from '@supabase/supabase-js'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
+// Limpia espacios, comillas y rutas sobrantes que se cuelan al copiar y pegar.
+const limpia = (v?: string) => (v ?? '').trim().replace(/^["']|["']$/g, '').trim()
+let url = limpia(import.meta.env.VITE_SUPABASE_URL as string | undefined)
+const key = limpia(import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)
+if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url
+url = url.replace(/\/(rest|auth)\/v1.*$/i, '').replace(/\/+$/, '')
 
-// Solo se usa la clave anon (publica). La seguridad real la dan las politicas RLS.
-export const supabase = url && key && !url.includes('TU-PROYECTO') ? createClient(url, key) : null
+// Solo se usa la clave anon/publicable (publica). La seguridad real la dan las politicas RLS.
+let cliente: SupabaseClient | null = null
+export let errorConfig = ''
+try {
+  if (url && key && !url.includes('TU-PROYECTO')) cliente = createClient(url, key)
+} catch (e) {
+  errorConfig = String(e)
+  cliente = null
+}
+export const supabase = cliente
 export const hayBackend = supabase !== null
