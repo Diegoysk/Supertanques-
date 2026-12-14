@@ -4,6 +4,9 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 const limpia = (v?: string) => (v ?? '').trim().replace(/^["']|["']$/g, '').trim()
 let url = limpia(import.meta.env.VITE_SUPABASE_URL as string | undefined)
 const key = limpia(import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)
+// Si hay texto de más alrededor, se queda solo con la dirección xxxx.supabase.co
+const m = url.match(/([a-z0-9-]+)\.supabase\.co/i)
+if (m) url = `https://${m[1].toLowerCase()}.supabase.co`
 // Si pegaron solo el ID del proyecto (letras al azar), arma la dirección completa.
 if (/^[a-z0-9]{15,30}$/i.test(url)) url = `https://${url.toLowerCase()}.supabase.co`
 if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url
