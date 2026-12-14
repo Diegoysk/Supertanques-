@@ -18,3 +18,5 @@ try {
 }
 export const supabase = cliente
 export const hayBackend = supabase !== null
+
+export const diagConfig = hayBackend ? '' : `Variables detectadas → URL: ${url ? 'sí' : 'NO'} · llave: ${key ? 'sí' : 'NO'}${errorConfig ? ' · error: ' + errorConfig : ''}`
