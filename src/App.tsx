@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { AlertTriangle, Bell, History, Home, Info, LineChart, Settings, Wifi, WifiOff, RefreshCw } from 'lucide-react'
 import { AppProvider, useApp } from './state'
-import { supabase, diagConfig } from './lib/supabase'
+import { supabase, diagConfig, pistaUrl } from './lib/supabase'
 import { capTotal, fechaHora, fmt, hace, edadS } from './lib/util'
 import Dashboard from './components/Dashboard'
 import { Acerca, Alertas, Configuracion, Graficas, Historial } from './components/Paginas'
@@ -50,7 +50,7 @@ function Encabezado() {
 function Avisos() {
   const { modo, link, last, now, cfg } = useApp()
   if (modo === 'demo')
-    return <div className="rounded-xl border border-warn/60 bg-warn/10 px-4 py-2 text-sm font-semibold text-warn" role="status"><AlertTriangle className="mr-2 inline" size={16} />MODO DEMOSTRACIÓN: los datos son ficticios y no provienen del equipo.{diagConfig && <div className="mt-1 text-xs font-normal">{diagConfig}</div>}</div>
+    return <div className="rounded-xl border border-warn/60 bg-warn/10 px-4 py-2 text-sm font-semibold text-warn" role="status"><AlertTriangle className="mr-2 inline" size={16} />MODO DEMOSTRACIÓN: los datos son ficticios y no provienen del equipo.{diagConfig && <div className="mt-1 text-xs font-normal">{diagConfig}{pistaUrl}</div>}</div>
   if (link === 'desconectado')
     return <div className="rounded-xl border border-sec/50 bg-white/5 px-4 py-2 text-sm text-sec" role="status">Esperando la primera lectura del equipo…</div>
   if (link !== 'conectado')
